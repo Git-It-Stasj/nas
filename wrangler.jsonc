@@ -1,8 +1,15 @@
 {
   "name": "nastasja",
+  "main": "./src/worker.js",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "nastasjaterry.com", "custom_domain": true },
+    { "pattern": "www.nastasjaterry.com", "custom_domain": true }
+  ]
 }
