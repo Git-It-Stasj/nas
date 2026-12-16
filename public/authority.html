@@ -201,7 +201,9 @@ html.rm .problem .w{opacity:1}
 .li-row{display:flex;gap:18px;flex-wrap:wrap}.li-row>div{flex:1;min-width:110px}
 .li-k{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);line-height:1.4}
 .li-n{display:block;font-family:var(--display);font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.15;margin-top:4px}
-.li-up{margin-top:14px;font-size:15px}.li-up b{color:var(--clay-text);font-family:var(--display);font-size:19px}
+.li-up{margin-top:14px;font-size:15px}.li-up b{color:var(--up);font-family:var(--display);font-size:19px}
+.li-arrow{width:.85em;height:.85em;margin-left:.2em;vertical-align:-.04em;fill:none;stroke:var(--up);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+:root{--up:#1B7F45}[data-theme=dark]{--up:#4CC27E}
 .cell .li-note{margin-top:8px;font-size:12px;color:var(--ink2);line-height:1.45}
 
 /* 8. who is behind this */
@@ -536,7 +538,7 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
       <!-- LIVE FEED SLOT: the LinkedIn and Instagram numbers connect here later (n8n) -->
       <div class="panel">
         <div class="cell c-a rv"><h3>LinkedIn followers</h3>
-          <div class="li-row"><div><span class="li-k">Day&nbsp;Zero<br>Oct 6, 2026</span><span class="li-n">~620</span></div><div><span class="li-k">Today<br>Dec 16, 2026</span><span class="li-n">693</span></div></div>
+          <div class="li-row"><div><span class="li-k">Day&nbsp;Zero<br>Oct 6, 2026</span><span class="li-n">~620</span></div><div><span class="li-k">Today<br>Dec 16, 2026</span><span class="li-n">693<svg class="li-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></div></div>
           <p class="li-up"><b>+11.8%</b> reach growth &middot; 73 new followers</p>
           <p class="li-note">Day&nbsp;Zero count worked out from LinkedIn&rsquo;s 90-day follower chart.</p></div>
         <div class="cell c-b rv" style="--d:.06s"><h3>Instagram</h3><p><span class="ph">[placeholder: live Instagram numbers]</span></p></div>
