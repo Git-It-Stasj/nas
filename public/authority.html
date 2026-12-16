@@ -182,10 +182,10 @@ html.rm .problem .w{opacity:1}
 .finish h2 em{font-style:normal;color:var(--clay-dark)}
 .finish p{margin-top:30px;font-size:clamp(19px,1.8vw,24px);color:#C9CFDA;max-width:50ch}
 .finish p.big{font-family:var(--display);font-weight:800;color:var(--paper);font-size:clamp(28px,4vw,56px);letter-spacing:-.04em;line-height:1.05;margin-top:40px;max-width:16ch}
-.ticks{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin-top:48px;max-width:760px}
+.ticks{display:grid;grid-template-columns:repeat(42,1fr);gap:4px;margin-top:48px;max-width:760px}
 .ticks i{height:30px;border-radius:3px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(246,241,234,.38);transition:background-color .35s ease,box-shadow .35s ease}
 .ticks i.on{background:var(--clay-dark);box-shadow:inset 0 0 0 1.5px var(--clay-dark)}
-.ticks i:nth-child(10n){height:46px;align-self:end}
+.ticks i:nth-child(7n){height:46px;align-self:end}
 
 /* 7. proof */
 .proof h2{font-size:clamp(40px,6.4vw,100px);letter-spacing:-.04em;max-width:14ch}
@@ -313,6 +313,26 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
 .quiz h2 em{font-style:normal;color:var(--clay)}
 .quiz .intro{margin-top:24px;font-size:clamp(19px,1.8vw,24px);color:var(--ink2);max-width:56ch}
 .results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.ladder{background:var(--paper2)}
+.ladder h2{font-size:clamp(40px,6.4vw,100px);letter-spacing:-.04em;max-width:14ch}
+.ladder h2 em{font-style:normal;color:var(--clay)}
+.ladder .intro{margin-top:24px;font-size:clamp(19px,1.8vw,24px);color:var(--ink2);max-width:52ch}
+.rungs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;align-items:stretch}
+.rung{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.rung h3{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+.rung .pr{font-family:var(--display);font-weight:800;font-size:clamp(40px,4vw,56px);letter-spacing:-.04em;line-height:1;margin-top:18px}
+.rung .pr small{display:block;font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:0;line-height:1.4;color:var(--ink2);margin-top:8px;max-width:30ch}
+.rung .pm{font-weight:600;font-size:17px;line-height:1.4;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.rung .gt{font-size:15px;line-height:1.55;color:var(--ink2);margin-top:14px}
+.rung ul.gt{list-style:none;padding:0}.rung ul.gt li{padding-left:18px;position:relative}.rung ul.gt li+li{margin-top:6px}
+.rung ul.gt li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--clay)}
+.rung .gt b{color:var(--ink);font-weight:600}
+.rung .wk{list-style:none;padding:0;margin-top:12px;font-size:15px;line-height:1.4}
+.rung .wk li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.rung .wk span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay-text);min-width:38px;padding-top:2px}
+.rung.top{background:#17233A;color:#F6F1EA;border-color:#2A3B5C;--line:rgba(246,241,234,.16)}
+.rung.top .li-k,.rung.top .gt,.rung.top .pr small{color:#B4BDCC}.rung.top .wk span{color:var(--clay-dark)}.rung.top .pr{color:var(--clay-dark)}
+@media(max-width:900px){.rungs{grid-template-columns:1fr}}
 .res{border-radius:22px;padding:32px;border:1px solid var(--line);background:var(--card);font-size:19px}
 .res.ready{background:#17233A;color:#F6F1EA;border-color:#2A3B5C}
 .res b{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.035em;display:block;margin-bottom:10px;line-height:1}
@@ -525,8 +545,8 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
   <section class="finish deep pad" id="finish">
     <div class="wrap">
       <h2 class="rv">Built so <em>you finish.</em></h2>
-      <p class="rv">Authority takes time, and most people quit alone. So this has structure: a clear order, a group working beside you, and a number you can check against Day&nbsp;Zero. <span class="ph">[placeholder: cohort length and weekly rhythm]</span></p>
-      <p class="big rv">You always know what your next 30 days look like.</p>
+      <p class="rv">Authority takes time, and most people quit alone. So this has structure: a clear order, a group working beside you, and a number you can check against Day&nbsp;Zero. Six weeks, one live call a week, with written feedback on your work. You finish one asset every week, so you leave with six.</p>
+      <p class="big rv">You always know what this week&rsquo;s asset is.</p>
       <div class="ticks" id="ticks" aria-hidden="true"></div>
     </div>
   </section>
@@ -548,7 +568,7 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
           <p class="li-note">Instagram keeps no follower history, so there is no Day&nbsp;Zero count. Tracked daily from Nov 19.</p></div>
         <div class="cell c-c rv" style="--d:.12s"><h3>Speaking</h3>
           <ul class="talks"><li><span class="li-k">Nov 24, 2026</span><b>UC San Diego</b> &middot; Electrical &amp; Computer Engineering (ECE) event</li><li><span class="li-k">Nov 14, 2026 &middot; Fort Lauderdale</span><b>AI Business Summit</b> &middot; hosted by Noelle Russell</li></ul></div>
-        <div class="cell c-f rv"><h3>Community</h3><p>From the community: <span class="ph">[placeholder: one real sentence each from Sherylle, Noelle and Angelica, with their permission]</span></p></div>
+        <!-- Hidden until the quotes are in: <div class="cell c-f rv"><h3>Community</h3><p>From the community: <span class="ph">[placeholder: one real sentence each from Sherylle, Noelle and Angelica, with their permission]</span></p></div> -->
       </div>
     </div>
   </section>
@@ -610,6 +630,51 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
         <p class="bio rv">I&rsquo;m Nastasja Terry. I&rsquo;ve spent more than 17 years in aerospace, one of the toughest industries there is, second only to medicine, because nothing is allowed without proof. Every part, process and change has to be documented and shown. I&rsquo;ve worked in quality assurance, FAA certification, and have trained technical teams on the Boeing 787 and Airbus A350 in several countries. Today I lead The Architect and speak every month on AI, including to the Society of Women Engineers, the Society of Hispanic Professional Engineers and the Society of Asian Scientists and Engineers.</p>
         <p class="close rv">Now I am doing it again, in public, so you can watch.</p>
         <!-- IMAGE SLOT (portrait): a portrait or nacelle image can sit here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 8b. Price ladder -->
+  <section class="ladder pad" id="ladder">
+    <div class="wrap">
+      <h2 class="rv">Three steps in. <em>Start free.</em></h2>
+      <p class="intro rv">Each step shows you more about where you stand. Go as far as you want.</p>
+      <div class="rungs">
+        <div class="rung rv">
+          <span class="li-k">Step 01</span>
+          <h3>AI Visibility Scan</h3>
+          <p class="pr">Free<small>for your email</small></p>
+          <p class="pm">See in 2 minutes whether AI knows who you are.</p>
+          <p class="gt">A scan of whether ChatGPT and Google name you when buyers ask about your field. You are scored <b>Named</b>, <b>Mentioned</b> or <b>Missing</b>.</p>
+        </div>
+        <div class="rung rv" style="--d:.08s">
+          <span class="li-k">Step 02</span>
+          <h3>Day&nbsp;Zero Audit</h3>
+          <p class="pr">$97<small>credited in full toward the cohort if you join within 14 days</small></p>
+          <p class="pm">Find out exactly why you&rsquo;re still the best-kept secret.</p>
+          <ul class="gt">
+            <li>Your deeper AI visibility results</li>
+            <li>A diagnosis of how sophisticated your market is</li>
+            <li>A conversion review of your LinkedIn</li>
+            <li>A report on what women with your skill charge</li>
+            <li>A recorded walkthrough of it all</li>
+          </ul>
+        </div>
+        <div class="rung top rv" style="--d:.16s">
+          <span class="li-k">Step 03 &middot; 10 founding seats</span>
+          <h3>Authority Cohort</h3>
+          <p class="pr">$997<small>founding price</small></p>
+          <p class="pm">Go from best-kept secret to the name people think of first.</p>
+          <p class="gt">A 6-week small-group sprint: one live call a week plus written feedback. Each week you finish one asset:</p>
+          <ol class="wk">
+            <li><span>Wk 1</span>Positioning statement</li>
+            <li><span>Wk 2</span>Named method</li>
+            <li><span>Wk 3</span>Rebuilt LinkedIn</li>
+            <li><span>Wk 4</span>Signature talk and 4 posts</li>
+            <li><span>Wk 5</span>Starter price</li>
+            <li><span>Wk 6</span>Weekly visibility routine</li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -709,9 +774,9 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
     words.push({el:p,spans:spans}); allWords=allWords.concat(spans);
   });
 
-  /* ---------- 30 ticks ---------- */
+  /* ---------- 42 ticks: six weeks of days ---------- */
   var ticksEl=d.getElementById('ticks'), ticks=[];
-  for(var i=0;i<30;i++){var t=d.createElement('i');ticksEl.appendChild(t);ticks.push(t);}
+  for(var i=0;i<42;i++){var t=d.createElement('i');ticksEl.appendChild(t);ticks.push(t);}
 
   function g(id){return d.getElementById(id)}
   function op(el,v){el.setAttribute('opacity',clamp(v,0,1).toFixed(2))}
@@ -826,11 +891,11 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
 
     rows.forEach(function(r){var rr=r.getBoundingClientRect();r.classList.toggle('passed',reduce||rr.top<vh*0.68);});
 
-    /* 30 day ticks: outlines always visible, filled one by one, all full when the row reaches the top third */
+    /* 42 day ticks: outlines always visible, filled one by one, all full when the row reaches the top third */
     var tr=ticksEl.getBoundingClientRect();
     var q=reduce?1:clamp((vh*0.95-tr.top)/(vh*0.95-vh/3),0,1);
-    var lit2=Math.ceil(q*30);
-    for(var k=0;k<30;k++){ticks[k].classList.toggle('on',k<lit2);}
+    var lit2=Math.ceil(q*42);
+    for(var k=0;k<42;k++){ticks[k].classList.toggle('on',k<lit2);}
   }
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
   window.addEventListener('scroll',req,{passive:true});
