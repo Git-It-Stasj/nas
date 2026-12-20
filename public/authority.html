@@ -110,6 +110,15 @@ html.rm .hero{height:var(--vh)}
 .desk-art{position:absolute;top:1vh;right:max(8px,calc((100% - 1260px)/2));width:min(94vw,calc((var(--vh) - 64px - 270px) * var(--k)));aspect-ratio:var(--ar);opacity:0}
 .desk-art canvas{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
 @media(max-width:700px){.desk-art{right:auto;left:-30vw;top:calc(var(--vh) * .14);width:160vw}}
+/* phones: the 9:16 posters replace the wide line drawings and the stage chips */
+.m-art{display:none}
+@media(max-width:700px){
+  .desk .desk-art,.desk .bp-grid{display:none}
+  .m-art{display:block;position:absolute;inset:0;background:#011830}
+  .pin.lt .m-art{background:#FDFDFD}
+  .m-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+  .chips{display:none}
+}
 /* hero arch: a line elevation that draws itself in, then yields to the scene on scroll */
 .hero-arch{position:absolute;inset:64px 0 0 0;pointer-events:none;will-change:opacity,transform;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 24% 80%,rgba(0,0,0,.16) 25%,rgba(0,0,0,.42) 62%,#000 100%);mask-image:radial-gradient(ellipse 60% 62% at 24% 80%,rgba(0,0,0,.16) 25%,rgba(0,0,0,.42) 62%,#000 100%)}
 .pin .hero-arch .arch-svg{position:absolute;inset:auto;right:-2vw;top:0;height:calc(var(--vh) - 142px);width:auto;aspect-ratio:1700/660;overflow:visible}
@@ -449,7 +458,7 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
       </svg>
       <div class="scrim"></div>
       <div class="paper-bg" aria-hidden="true"></div>
-      <div class="desk" aria-hidden="true"><div class="bp-grid"></div><div class="desk-art" style="--ar:1280/596;--k:2.148"><canvas width="1280" height="596"></canvas></div><div class="desk-art" style="--ar:1260/640;--k:1.969"><canvas width="1260" height="640"></canvas></div><div class="desk-art" style="--ar:1565/660;--k:2.371"><canvas width="1565" height="660"></canvas></div></div>
+      <div class="desk" aria-hidden="true"><div class="bp-grid"></div><div class="desk-art" style="--ar:1280/596;--k:2.148"><canvas width="1280" height="596"></canvas></div><div class="desk-art" style="--ar:1260/640;--k:1.969"><canvas width="1260" height="640"></canvas></div><div class="desk-art" style="--ar:1565/660;--k:2.371"><canvas width="1565" height="660"></canvas></div><div class="m-art"><img alt="" decoding="async"><img alt="" decoding="async"><img alt="" decoding="async"></div></div>
       <div class="hero-arch" aria-hidden="true"><svg class="arch-svg" viewBox="-1100 0 1700 660" focusable="false">
         <g class="dt"><line x1="-1100" y1="56" x2="640" y2="56"/><line x1="-1100" y1="148" x2="640" y2="148"/><line x1="-1100" y1="380" x2="640" y2="380"/><line x1="-1100" y1="610" x2="640" y2="610"/><line x1="50" y1="10" x2="50" y2="650"/><line x1="80" y1="10" x2="80" y2="650"/><line x1="220" y1="10" x2="220" y2="650"/><line x1="380" y1="10" x2="380" y2="650"/><line x1="520" y1="10" x2="520" y2="650"/><line x1="550" y1="10" x2="550" y2="650"/></g>
         <g class="ln3" style="--d:.1s"><circle class="d" pathLength="1" cx="300" cy="380" r="116"/><line class="d" pathLength="1" x1="50.0" y1="610.0" x2="300.0" y2="254.0"/><line class="d" pathLength="1" x1="550.0" y1="610.0" x2="300.0" y2="254.0"/><line class="d" pathLength="1" x1="80.0" y1="574.0" x2="520.0" y2="62.0"/><line class="d" pathLength="1" x1="520.0" y1="574.0" x2="80.0" y2="62.0"/></g>
@@ -797,7 +806,12 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
       B:[[440,435,860,565,.86,.08,'up'],[315,275,460,405,.77,.07,'up'],[1045,275,1200,405,.79,.07,'up'],[520,205,870,400,.36,.10,'up'],[505,40,885,175,.46,.07,'down'],[95,385,470,555,.62,.12,'up'],[905,395,1240,575,.64,.12,'up'],[470,175,1035,430,.26,.10,'right'],[105,120,360,420,.18,.08,'up'],[0,420,1260,640,.50,.12,'right']]},
     {src:'/images/authority/authority-blueprint.png',c:[1000,445],d:[.86,.24],v:[.83,9],
       B:[[1145,375,1230,455,.84,.06,'up'],[875,230,1200,400,.40,.08,'up'],[595,230,790,390,.36,.07,'right'],[1385,150,1555,385,.38,.07,'right'],[685,40,1245,195,.46,.10,'right'],[1205,25,1565,205,.54,.07,'right'],[505,425,1565,505,.58,.08,'right'],[815,200,1365,410,.28,.10,'right'],[0,185,560,365,.20,.08,'right'],[0,355,1565,660,.64,.20,'down']]}];
-  SC.forEach(function(sc,si){var cv=arts[si]&&arts[si].querySelector('canvas');if(!cv)return;sc.el=arts[si];sc.p=-1;
+  /* phones get the 9:16 posters (light and dark sets) instead of the canvas drawings */
+  var railEl=d.querySelector('.rail'),isM=matchMedia('(max-width:700px)').matches,MI=deskEl?deskEl.querySelectorAll('.m-art img'):[],MN=['practitioner','expert','authority'];
+  function setPosters(){if(!isM)return;var th=root.getAttribute('data-theme')==='dark'?'dark':'light';
+    MI.forEach(function(im,i){var u='/images/authority/mobile/'+MN[i]+'-'+th+'.webp';if(im.getAttribute('src')!==u)im.src=u;});}
+  SC.forEach(function(sc,si){var cv=arts[si]&&arts[si].querySelector('canvas');if(!cv)return;sc.el=arts[si];sc.p=-1;sc.m=MI[si];
+    if(isM)return;
     var im=new Image();im.onload=function(){
       var W=cv.width,H=cv.height,cx=cv.getContext('2d'),B=sc.B,cx0=sc.c[0],cy0=sc.c[1];cx.drawImage(im,0,0,W,H);
       var src=cx.getImageData(0,0,W,H).data,n=0,i,x,y;for(i=3;i<src.length;i+=4)if(src[i]>8)n++;
@@ -810,7 +824,7 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
     im.src=sc.src;});
   var pinEl=d.querySelector('.pin'),paperEl=d.querySelector('.paper-bg'),LT=false,LN=[246,241,234],PN=[224,143,108],AK=1;
   function setTheme(){LT=root.getAttribute('data-theme')!=='dark';LN=LT?[23,35,58]:[246,241,234];PN=LT?[184,92,60]:[224,143,108];AK=LT?1.15:1;
-    if(pinEl)pinEl.classList.toggle('lt',LT);SC.forEach(function(sc){sc.p=-1;});}
+    if(pinEl)pinEl.classList.toggle('lt',LT);SC.forEach(function(sc){sc.p=-1;});setPosters();}
   setTheme();new MutationObserver(function(){setTheme();if(window.__deskT!=null)drawDesk(window.__deskT);}).observe(root,{attributes:true,attributeFilter:['data-theme']});
   function renderScene(sc,p){var dk=sc.dk;if(!dk||Math.abs(p-sc.p)<.0008)return;sc.p=p;
     var o=dk.out.data,idx=dk.idx,a0=dk.a0,tm=dk.tm,n=idx.length,E=.012;
@@ -823,9 +837,10 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
     var top=0,g0=0;
     SC.forEach(function(sc,si){if(!sc.el)return;
       var dp=clamp((t-sc.d[0])/sc.d[1],0,1),o=clamp((t-sc.v[0])/.04,0,1)*(1-clamp((t-sc.v[1])/.07,0,1));
-      sc.el.style.opacity=o.toFixed(3);top=Math.max(top,o);g0=Math.max(g0,o*(si?1:clamp(dp/.2,0,1)));
-      if(o>0)renderScene(sc,dp>=1?1.02:dp);});
+      sc.el.style.opacity=o.toFixed(3);if(sc.m)sc.m.style.opacity=o.toFixed(3);top=Math.max(top,o);g0=Math.max(g0,o*(si?1:clamp(dp/.2,0,1)));
+      if(o>0&&!isM)renderScene(sc,dp>=1?1.02:dp);});
     deskEl.style.opacity=top.toFixed(3);deskGrid.style.opacity=g0.toFixed(2);
+    if(isM&&railEl)railEl.style.opacity=(1-top).toFixed(3);
     if(paperEl)paperEl.style.opacity=LT?(clamp((t-.07)/.05,0,1)*top).toFixed(3):'0';}
   /* close half the gap between the rail's Day Zero label and the eyebrow */
   function liftCopy(){var hc=g('heroCopy'),lbs=d.querySelectorAll('.rail .lb'),lb=lbs[0],lt=lbs[lbs.length-1],eb=d.querySelector('.hero .eyebrow');if(!hc||!lb||!eb)return;
