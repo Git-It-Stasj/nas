@@ -110,13 +110,13 @@ html.rm .hero{height:var(--vh)}
 .desk-art{position:absolute;top:1vh;right:max(8px,calc((100% - 1260px)/2));width:min(94vw,calc((var(--vh) - 64px - 270px) * var(--k)));aspect-ratio:var(--ar);opacity:0}
 .desk-art canvas{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
 @media(max-width:700px){.desk-art{right:auto;left:-30vw;top:calc(var(--vh) * .14);width:160vw}}
-/* phones: the 9:16 posters replace the wide line drawings and the stage chips */
+/* phones: self-drawing 9:16 posters replace the wide line drawings and the stage chips */
 .m-art{display:none}
 @media(max-width:700px){
   .desk .desk-art,.desk .bp-grid{display:none}
   .m-art{display:block;position:absolute;inset:0;background:#011830}
   .pin.lt .m-art{background:#FDFDFD}
-  .m-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+  .m-art canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
   .chips{display:none}
 }
 /* hero arch: a line elevation that draws itself in, then yields to the scene on scroll */
@@ -458,7 +458,7 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
       </svg>
       <div class="scrim"></div>
       <div class="paper-bg" aria-hidden="true"></div>
-      <div class="desk" aria-hidden="true"><div class="bp-grid"></div><div class="desk-art" style="--ar:1280/596;--k:2.148"><canvas width="1280" height="596"></canvas></div><div class="desk-art" style="--ar:1260/640;--k:1.969"><canvas width="1260" height="640"></canvas></div><div class="desk-art" style="--ar:1565/660;--k:2.371"><canvas width="1565" height="660"></canvas></div><div class="m-art"><img alt="" decoding="async"><img alt="" decoding="async"><img alt="" decoding="async"></div></div>
+      <div class="desk" aria-hidden="true"><div class="bp-grid"></div><div class="desk-art" style="--ar:1280/596;--k:2.148"><canvas width="1280" height="596"></canvas></div><div class="desk-art" style="--ar:1260/640;--k:1.969"><canvas width="1260" height="640"></canvas></div><div class="desk-art" style="--ar:1565/660;--k:2.371"><canvas width="1565" height="660"></canvas></div><div class="m-art"><canvas></canvas><canvas></canvas><canvas></canvas></div></div>
       <div class="hero-arch" aria-hidden="true"><svg class="arch-svg" viewBox="-1100 0 1700 660" focusable="false">
         <g class="dt"><line x1="-1100" y1="56" x2="640" y2="56"/><line x1="-1100" y1="148" x2="640" y2="148"/><line x1="-1100" y1="380" x2="640" y2="380"/><line x1="-1100" y1="610" x2="640" y2="610"/><line x1="50" y1="10" x2="50" y2="650"/><line x1="80" y1="10" x2="80" y2="650"/><line x1="220" y1="10" x2="220" y2="650"/><line x1="380" y1="10" x2="380" y2="650"/><line x1="520" y1="10" x2="520" y2="650"/><line x1="550" y1="10" x2="550" y2="650"/></g>
         <g class="ln3" style="--d:.1s"><circle class="d" pathLength="1" cx="300" cy="380" r="116"/><line class="d" pathLength="1" x1="50.0" y1="610.0" x2="300.0" y2="254.0"/><line class="d" pathLength="1" x1="550.0" y1="610.0" x2="300.0" y2="254.0"/><line class="d" pathLength="1" x1="80.0" y1="574.0" x2="520.0" y2="62.0"/><line class="d" pathLength="1" x1="520.0" y1="574.0" x2="80.0" y2="62.0"/></g>
@@ -572,8 +572,8 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
       <!-- LIVE FEED SLOT: the LinkedIn and Instagram numbers connect here later (n8n) -->
       <div class="panel">
         <div class="cell c-a rv"><h3>LinkedIn followers</h3>
-          <div class="li-row"><div><span class="li-k">Day&nbsp;Zero<br>Oct 6, 2026</span><span class="li-n">~620</span></div><div><span class="li-k">Today<br>Dec 21, 2026</span><span class="li-n">700<svg class="li-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></div></div>
-          <p class="li-up"><b>+12.9%</b> reach growth &middot; 80 new followers</p>
+          <div class="li-row"><div><span class="li-k">Day&nbsp;Zero<br>Oct 6, 2026</span><span class="li-n">~620</span></div><div><span class="li-k">Today<br>Dec 22, 2026</span><span class="li-n">702<svg class="li-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></div></div>
+          <p class="li-up"><b>+13.2%</b> reach growth &middot; 82 new followers</p>
           <p class="li-note">Day&nbsp;Zero count worked out from LinkedIn&rsquo;s 90-day follower chart.</p></div>
         <div class="cell c-b rv" style="--d:.06s"><h3>Instagram followers</h3>
           <div class="li-row"><div><span class="li-k">First count<br>Nov 19, 2026</span><span class="li-n">8</span></div><div><span class="li-k">Today<br>Dec 21, 2026</span><span class="li-n">20<svg class="li-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></div></div>
@@ -806,12 +806,88 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
       B:[[440,435,860,565,.86,.08,'up'],[315,275,460,405,.77,.07,'up'],[1045,275,1200,405,.79,.07,'up'],[520,205,870,400,.36,.10,'up'],[505,40,885,175,.46,.07,'down'],[95,385,470,555,.62,.12,'up'],[905,395,1240,575,.64,.12,'up'],[470,175,1035,430,.26,.10,'right'],[105,120,360,420,.18,.08,'up'],[0,420,1260,640,.50,.12,'right']]},
     {src:'/images/authority/authority-blueprint.png',c:[1000,445],d:[.86,.24],v:[.83,9],
       B:[[1145,375,1230,455,.84,.06,'up'],[875,230,1200,400,.40,.08,'up'],[595,230,790,390,.36,.07,'right'],[1385,150,1555,385,.38,.07,'right'],[685,40,1245,195,.46,.10,'right'],[1205,25,1565,205,.54,.07,'right'],[505,425,1565,505,.58,.08,'right'],[815,200,1365,410,.28,.10,'right'],[0,185,560,365,.20,.08,'right'],[0,355,1565,660,.64,.20,'down']]}];
-  /* phones get the 9:16 posters (light and dark sets) instead of the canvas drawings */
-  var railEl=d.querySelector('.rail'),isM=matchMedia('(max-width:700px)').matches,MI=deskEl?deskEl.querySelectorAll('.m-art img'):[],MN=['practitioner','expert','authority'];
-  function setPosters(){if(!isM)return;var th=root.getAttribute('data-theme')==='dark'?'dark':'light';
-    MI.forEach(function(im,i){var u='/images/authority/mobile/'+MN[i]+'-'+th+'.webp';if(im.getAttribute('src')!==u)im.src=u;});}
+  /* Phones: the 9:16 posters draw themselves in too. Every poster pixel gets a draw time, so the finished frame is the poster itself.
+     Each shape is [start,length,direction, x,y,x,y...] in poster pixels (two points = a box), front-most first; the first match wins.
+     Anything outside the shapes is drawn by a sweep around c. The stage name comes last, as on desktop. */
+  function head(h,l){return [[0,.10,'right',0,0,941,h],[.05,.08,'right',0,h,941,l],[0,.10,'right',0,1572,941,1672]];}
+  function foot(o){return [[.78,.06,'down'].concat(o[0]),[.80,.04,'right'].concat(o[1]),[.82,.08,'right'].concat(o[2]),[.89,.06,'right'].concat(o[3]),[.93,.03,'right'].concat(o[4]),[.91,.05,'right'].concat(o[5]),[.92,.05,'right'].concat(o[6])];}
+  var F1=foot([[52,1098,82,1408],[90,1098,190,1159],[90,1160,905,1318],[90,1318,905,1362],[90,1363,310,1402],[215,1450,725,1521],[40,1522,900,1570]]);
+  var H1=head(165,205).concat([[.10,.04,'right',88,230,240,270],[.12,.05,'right',345,240,518,316]]);
+  var PR={c:[452,790],s:H1.concat(F1,[
+      [.75,.04,'down',70,543,170,785],[.77,.04,'right',155,918,168,918,168,972,730,972,730,1014,155,1014],[.60,.06,'up',255,562,356,711],
+      [.42,.07,'up',112,862,118,770,140,750,310,745,320,782,338,790,342,862,205,874],
+      [.52,.07,'up',280,708,374,708,414,735,414,798,374,836,280,836],
+      [.62,.13,'up',674,825,712,800,708,760,720,742,766,642,762,620,660,508,660,590,615,590,540,570,466,522,470,490,500,456,560,444,598,378,640,376,672,440,695,475,802,592,838,615,828,648,775,762,775,800,848,825,848,872,674,872],
+      [.47,.13,'up',272,860,405,822,450,626,712,610,722,625,672,862,565,908,276,880],
+      [.72,.05,'down',500,520,660,585,720,612,456,630,345,716],[.70,.08,'right',718,345,941,290,941,578,722,596],
+      [.28,.15,'right',8,864,120,836,340,826,680,816,934,848,934,1085,805,1160,735,1160,735,974,450,954,160,920,92,910,92,1090,20,1090],
+      [.06,.16,'down',34,210,90,850]])};
+  function expert(o){return {c:[o.x,835],s:H1.concat(F1,[
+      [.75,.04,'down'].concat(o.h),[.76,.03,'right'].concat(o.hl),[.77,.04,'right'].concat(o.w),
+      [.70,.04,'up'].concat(o.re),[.66,.05,'up'].concat(o.nb),[.72,.05,'up'].concat(o.gl),
+      [.52,.11,'up'].concat(o.cl),[.55,.11,'up'].concat(o.cr),[.64,.06,'up'].concat(o.pl),[.66,.06,'up'].concat(o.pr),
+      [.42,.12,'down'].concat(o.tb),[.46,.13,'up'].concat(o.sc),[.36,.09,'down'].concat(o.ri),
+      [.06,.16,'down',34,210,78,850],[.60,.07,'up'].concat(o.sk),[.24,.14,'right'].concat(o.wa)])};}
+  var EL=expert({x:520,h:[74,588,107,842],hl:[45,700,130,736],w:[150,1050,808,1090],re:[304,975,380,918,412,930,410,952,348,1015,304,1000],nb:[400,992,440,928,574,936,578,1030,405,1030],gl:[574,880,654,975],
+      cl:[14,852,320,830,368,888,78,1072,54,1020],cr:[926,848,735,830,662,888,882,1070],tb:[378,860,637,860,928,1104,14,1104],pl:[236,703,364,864],pr:[766,698,910,864],sc:[342,604,765,838],ri:[342,380,694,562],sk:[105,635,250,840],wa:[60,455,930,868]});
+  var ED=expert({x:535,h:[76,530,112,802],hl:[45,660,142,694],w:[148,1006,830,1052],re:[314,942,395,888,438,890,437,918,372,985,314,972],nb:[422,962,455,900,602,902,605,995,424,995],gl:[596,848,682,946],
+      cl:[34,810,330,794,390,848,85,1008,60,960],cr:[928,804,735,795,678,848,888,1012],tb:[398,830,664,830,935,1056,14,1056],pl:[250,674,370,836],pr:[768,674,895,836],sc:[357,578,781,806],ri:[366,368,702,554],sk:[106,610,275,802],wa:[64,435,941,838]});
+  function authority(o){return {c:o.c,s:foot(o.f).concat(head(o.y[0],o.y[1]),[[.10,.04,'right'].concat(o.dz),[.12,.05,'right'].concat(o.st),
+      [.76,.04,'down'].concat(o.h),[.77,.03,'right'].concat(o.hl),[.78,.04,'right'].concat(o.w),
+      [.06,.14,'down'].concat(o.ra),[.48,.05,'up'].concat(o.po),[.44,.12,'up'].concat(o.sc),[.40,.08,'up'].concat(o.sl),[.42,.08,'up'].concat(o.sr),
+      [.30,.10,'down'].concat(o.ri),[.36,.07,'right'].concat(o.tl),[.38,.07,'right'].concat(o.tr),
+      [.36,.09,'right'].concat(o.pf),[.50,.08,'right'].concat(o.ba),[.54,.23,'down'].concat(o.au),[.22,.12,'right'].concat(o.wa)])};}
+  var AL=authority({c:[520,560],y:[76,124],dz:[74,158,206,192],st:[384,146,558,212],f:[[50,1208,74,1472],[92,1206,176,1257],[92,1258,790,1399],[92,1400,760,1436],[92,1448,284,1476],[288,1498,654,1550],[84,1552,858,1594]],
+      h:[112,325,148,590],hl:[80,396,180,428],w:[120,1142,834,1182],ra:[30,150,74,545],po:[602,745,680,830],sc:[329,574,786,548,786,784,329,784],sl:[189,574,327,762],sr:[792,582,934,506,934,754,792,760],
+      ri:[260,294,762,505],tl:[150,440,700,572],tr:[690,490,941,370,941,510,700,582],pf:[198,796,872,872],ba:[0,540,182,598,182,738,0,740],au:[0,775,200,848,280,870,941,860,941,1142,0,1142],wa:[0,430,941,868]});
+  var AD=authority({c:[555,600],y:[86,132],dz:[82,190,206,222],st:[472,182,642,244],f:[[56,1188,80,1462],[92,1188,172,1237],[92,1238,800,1381],[92,1382,760,1418],[92,1430,254,1456],[248,1484,692,1534],[74,1536,866,1572]],
+      h:[178,490,210,745],hl:[160,585,236,616],w:[108,1112,832,1152],ra:[42,178,86,580],po:[660,748,742,834],sc:[386,602,797,570,797,786,386,786],sl:[256,588,384,604,384,764,256,760],sr:[802,602,927,546,927,752,802,766],
+      ri:[350,398,754,596],tl:[250,518,390,600],tr:[748,505,941,395,941,500,756,565],pf:[210,798,896,880],ba:[0,570,246,680,246,790,0,794],au:[0,792,210,838,300,878,941,872,941,1126,0,1126],wa:[0,380,941,835]});
+  var MP=[{light:PR,dark:PR},{light:EL,dark:ED},{light:AL,dark:AD}];
+  var railEl=d.querySelector('.rail'),isM=matchMedia('(max-width:700px)').matches,MI=deskEl?deskEl.querySelectorAll('.m-art canvas'):[],MN=['practitioner','expert','authority'];
+  var MB=1000,MW=20; /* draw-time steps, and how many of them the clay pen edge covers */
+  function setPosters(){if(!isM||reduce)return;var th=root.getAttribute('data-theme')==='dark'?'dark':'light';
+    MI.forEach(function(cv,i){var u='/images/authority/mobile/'+MN[i]+'-'+th+'.webp';if(cv._u===u)return;cv._u=u;SC[i].mk=null;cv.width=cv.width;
+      var im=new Image();im.onload=function(){setTimeout(function(){if(cv._u!==u)return;buildPoster(SC[i],cv,im,MP[i][th]);if(window.__deskT!=null)drawDesk(window.__deskT);},i*120);};im.src=u;});}
+  /* which shape each pixel belongs to: painted back to front so the front-most shape wins */
+  function shapeMap(shapes,W,H){var own=new Uint8Array(W*H);
+    for(var i=shapes.length-1;i>=0;i--){var P=shapes[i].slice(3);if(P.length===4)P=[P[0],P[1],P[2],P[1],P[2],P[3],P[0],P[3]];
+      var ys=P.filter(function(_,k){return k%2;}),y0=Math.max(0,Math.min.apply(0,ys)),y1=Math.min(H,Math.max.apply(0,ys));
+      for(var y=y0;y<y1;y++){var X=[],m=P.length,yc=y+.5;
+        for(var k=0;k<m;k+=2){var ax=P[k],ay=P[k+1],bx=P[(k+2)%m],by=P[(k+3)%m];if((ay<=yc)!==(by<=yc))X.push(ax+(yc-ay)*(bx-ax)/(by-ay));}
+        X.sort(function(a,b){return a-b;});
+        for(k=0;k+1<X.length;k+=2)own.fill(i+1,y*W+Math.max(0,Math.round(X[k])),y*W+Math.min(W,Math.round(X[k+1])));}}
+    return own;}
+  function buildPoster(sc,cv,im,map){var W=im.naturalWidth,H=im.naturalHeight,N=W*H,tc=d.createElement('canvas');tc.width=W;tc.height=H;
+    var tx=tc.getContext('2d',{willReadFrequently:true});tx.drawImage(im,0,0);var px=tx.getImageData(0,0,W,H).data;tc.width=tc.height=0;
+    var S=map.s,own=shapeMap(S,W,H),bx=S.map(function(q){var a=1e9,b=1e9,c=-1,e=-1;for(var k=3;k<q.length;k+=2){a=Math.min(a,q[k]);c=Math.max(c,q[k]);b=Math.min(b,q[k+1]);e=Math.max(e,q[k+1]);}return [a,b,c,e];});
+    var bk=new Uint16Array(N),at=new Uint32Array(MB+2),src=new Uint32Array(px.buffer),i,x,y,t;
+    for(y=0,i=0;y<H;y++)for(x=0;x<W;x++,i++){var o=own[i];
+      if(o){var q=S[o-1],b=bx[o-1],f=q[2]==='up'?(b[3]-y)/(b[3]-b[1]):q[2]==='down'?(y-b[1])/(b[3]-b[1]):(x-b[0])/(b[2]-b[0]);t=q[0]+q[1]*f;}
+      else{var g=Math.atan2(map.c[1]-y,x-map.c[0]);if(g<0)g=x<map.c[0]?Math.PI:0;t=.10+.22*(1-g/Math.PI);}
+      t=Math.round((t+(Math.random()-.5)*.006)*(MB-MW));bk[i]=t=t<0?0:t>MB-MW?MB-MW:t;at[t+1]++;}
+    for(i=1;i<at.length;i++)at[i]+=at[i-1];
+    var pos=at.slice(),ord=new Uint32Array(N);for(i=0;i<N;i++)ord[pos[bk[i]]++]=i;
+    cv.width=W;cv.height=H;var cx=cv.getContext('2d'),out=cx.createImageData(W,H);
+    sc.mk={W:W,H:H,cx:cx,out:out,o32:new Uint32Array(out.data.buffer),src:src,px:px,ord:ord,at:at,b:-1,p:0,g:[px[(8*W+8)*4],px[(8*W+8)*4+1],px[(8*W+8)*4+2]]};}
+  /* only the pixels whose state changed since the last frame are touched */
+  function renderPoster(mk,p){var b=p<=0?-1:Math.round(p*MB),a=mk.b;if(a===b)return;mk.b=b;
+    var lo=Math.max(0,Math.min(a,b)-MW),hi=Math.min(MB,Math.max(a,b)),mn=1e9,mx=-1,px=mk.px,G=mk.g,o=mk.o32,c0=LT?200:240,c1=LT?92:143,c2=LT?40:108;
+    for(var t=lo;t<=hi;t++){var pen=t<=b&&t>b-MW,off=t>b;
+      for(var k=mk.at[t],e=mk.at[t+1];k<e;k++){var i=mk.ord[k];if(i<mn)mn=i;if(i>mx)mx=i;
+        if(off)o[i]=0;else if(!pen)o[i]=mk.src[i];
+        else{var j=i*4,r=px[j],g=px[j+1],l=px[j+2],s=Math.max(Math.abs(r-G[0]),Math.abs(g-G[1]),Math.abs(l-G[2]));
+          s=s<24?0:Math.min(1,s/110);o[i]=(255<<24|(l+(c2-l)*s)<<16|(g+(c1-g)*s)<<8|(r+(c0-r)*s))>>>0;}}}
+    if(mx<0)return;var y0=(mn/mk.W)|0,y1=(mx/mk.W)|0;mk.cx.putImageData(mk.out,0,0,0,y0,mk.W,y1-y0+1);}
+  /* one swipe can cross a whole stage, so on phones the pen follows the scroll at a readable top speed */
+  var mRaf=0,mLast=0;
+  function chase(now){var dt=Math.min(50,mLast?now-mLast:16),more=false;mLast=now;
+    SC.forEach(function(sc){var mk=sc.mk;if(!mk)return;var to=sc.to||0;
+      if(!sc.on)mk.p=to;else mk.p=to>mk.p?Math.min(to,mk.p+dt/2200):Math.max(to,mk.p-dt/700);
+      if(sc.on||mk.p===0)renderPoster(mk,mk.p);if(sc.on&&mk.p!==to)more=true;});
+    if(more)mRaf=requestAnimationFrame(chase);else{mRaf=0;mLast=0;}}
   SC.forEach(function(sc,si){var cv=arts[si]&&arts[si].querySelector('canvas');if(!cv)return;sc.el=arts[si];sc.p=-1;sc.m=MI[si];
-    if(isM)return;
+    if(isM)return; /* phones draw the posters instead */
     var im=new Image();im.onload=function(){
       var W=cv.width,H=cv.height,cx=cv.getContext('2d'),B=sc.B,cx0=sc.c[0],cy0=sc.c[1];cx.drawImage(im,0,0,W,H);
       var src=cx.getImageData(0,0,W,H).data,n=0,i,x,y;for(i=3;i<src.length;i+=4)if(src[i]>8)n++;
@@ -838,7 +914,8 @@ html.js:not(.rm) .nac:not(.off) .nac-beat+.nac-beat{margin-top:50vh}
     SC.forEach(function(sc,si){if(!sc.el)return;
       var dp=clamp((t-sc.d[0])/sc.d[1],0,1),o=clamp((t-sc.v[0])/.04,0,1)*(1-clamp((t-sc.v[1])/.07,0,1));
       sc.el.style.opacity=o.toFixed(3);if(sc.m)sc.m.style.opacity=o.toFixed(3);top=Math.max(top,o);g0=Math.max(g0,o*(si?1:clamp(dp/.2,0,1)));
-      if(o>0&&!isM)renderScene(sc,dp>=1?1.02:dp);});
+      if(isM){sc.to=dp;sc.on=o>0;}else if(o>0)renderScene(sc,dp>=1?1.02:dp);});
+    if(isM&&!mRaf)mRaf=requestAnimationFrame(chase);
     deskEl.style.opacity=top.toFixed(3);deskGrid.style.opacity=g0.toFixed(2);
     if(isM&&railEl)railEl.style.opacity=(1-top).toFixed(3);
     if(paperEl)paperEl.style.opacity=LT?(clamp((t-.07)/.05,0,1)*top).toFixed(3):'0';}
